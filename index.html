@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duo</title>
+  <style>
+    body { font-family: system-ui; background: #111; color: white; padding: 20px; }
+    input, select, button { width: 100%; box-sizing: border-box; padding: 14px; margin-bottom: 10px; border: 0; border-radius: 12px; font-size: 16px; }
+    button { background: #c6ff3d; color: #111; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Duo</h1>
+  <input id="typ" placeholder="Vad tränade du?">
+  <input id="minuter" type="number" placeholder="Hur många minuter?">
+  <select id="intensitet">
+    <option>Lugnt</option>
+    <option>Medel</option>
+    <option>Hårt</option>
+  </select>
+  <button onclick="spara()">Logga pass</button>
+  <ul id="lista"></ul>
+
+  <script>
+    function spara() {
+      const typ = document.getElementById("typ").value;
+      const minuter = document.getElementById("minuter").value;
+      const intensitet = document.getElementById("intensitet").value;
+      const rad = document.createElement("li");
+      rad.textContent = `${typ}, ${minuter} min, ${intensitet}`;
+      document.getElementById("lista").appendChild(rad);
+    }
+  </script>
+</body>
+</html>
