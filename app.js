@@ -103,9 +103,59 @@ function visaSida(namn) {
 
 const ruta = document.getElementById("ruta");
 const formular = document.getElementById("formular");
+let andrarPass = null;
+
+function oppnaRuta(p) {
+  andrarPass = p;
+  formular.reset();
+  formular.querySelector("h2").textContent = p ? "Ändra pass" : "Logga pass";
+  document.getElementById("dag").value = p ? p.datum : somDatum(new Date());
+  if (p) {
+    document.getElementById("typ").value = p.typ;
+    document.getElementById("minuter").value = p.minuter;
+    document.getElementById("intensitet").value = p.intensitet;
+  }
+  ruta.showModal();
+}
+
+function taBort(p) {
+  if (confirm("Vill du ta bort passet?")) {
+    pass.splice(pass.indexOf(p), 1);
+    lagra("pass", pass);
+    ritaHem();
+  }
+}
+
+function gorKnapp(namn, klick) {
+  const knapp = document.createElement("button");
+  knapp.textContent = namn;
+  knapp.onclick = klick;
+  return knapp;
+}
+
+function ritaPass() {
+  const lada = document.getElementById("senaste");
+  lada.innerHTML = "<b>Senaste passen</b>";
+  lada.hidden = pass.length === 0;
+  const nyastForst = [...pass].reverse().sort((a, b) => b.datum.localeCompare(a.datum));
+  nyastForst.slice(0, 5).forEach(function (p) {
+    const rad = document.createElement("div");
+    const info = document.createElement("span");
+    const knappar = document.createElement("div");
+    rad.className = "passrad";
+    knappar.className = "knappar";
+    info.textContent = `${p.typ}, ${p.minuter} min\n${p.datum}`;
+    knappar.append(
+      gorKnapp("Ändra", () => oppnaRuta(p)),
+      gorKnapp("Ta bort", () => taBort(p))
+    );
+    rad.append(info, knappar);
+    lada.appendChild(rad);
+  });
+}
 
 document.querySelectorAll("nav [data-sida]").forEach(k => k.onclick = () => visaSida(k.dataset.sida));
-document.getElementById("plus").onclick = () => ruta.showModal();
+document.getElementById("plus").onclick = () => oppnaRuta(null);
 document.getElementById("stang").onclick = () => ruta.close();
 
 document.getElementById("steg").onchange = function (handelse) {
@@ -115,14 +165,18 @@ document.getElementById("steg").onchange = function (handelse) {
 
 formular.onsubmit = function (handelse) {
   handelse.preventDefault();
-  pass.push({
-    datum: somDatum(new Date()),
+  const nytt = {
+    datum: document.getElementById("dag").value,
     typ: document.getElementById("typ").value,
     minuter: Number(document.getElementById("minuter").value),
     intensitet: document.getElementById("intensitet").value
-  });
+  };
+  if (andrarPass) {
+    Object.assign(andrarPass, nytt);
+  } else {
+    pass.push(nytt);
+  }
   lagra("pass", pass);
-  formular.reset();
   ruta.close();
   ritaHem();
   visaSida("hem");
@@ -131,26 +185,3 @@ formular.onsubmit = function (handelse) {
 visaFarger();
 ritaHem();
 visaSida("hem");
-
-function ritaPass() {
-  const lada = document.getElementById("senaste");
-  lada.innerHTML = "<b>Senaste passen</b>";
-  lada.hidden = pass.length === 0;
-  pass.slice(-5).reverse().forEach(function (p) {
-    const rad = document.createElement("div");
-    const info = document.createElement("span");
-    const knapp = document.createElement("button");
-    rad.className = "passrad";
-    info.textContent = `${p.typ}, ${p.minuter} min\n${p.datum}`;
-    knapp.textContent = "Ta bort";
-    knapp.onclick = function () {
-      if (confirm("Vill du ta bort passet?")) {
-        pass.splice(pass.indexOf(p), 1);
-        lagra("pass", pass);
-        ritaHem();
-      }
-    };
-    rad.append(info, knapp);
-    lada.appendChild(rad);
-  });
-}

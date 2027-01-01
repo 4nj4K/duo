@@ -68,3 +68,6 @@ form #stang { background: none; height: 44px; }
 .passrad { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; }
 .passrad span { white-space: pre-line; line-height: 1.4; }
 .passrad button { height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #2A2731; }
+
+.knappar { display: flex; flex: none; gap: 6px; }
+.passrad .knappar button { padding: 0 13px; }
