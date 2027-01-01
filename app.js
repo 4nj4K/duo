@@ -42,11 +42,13 @@ function veckansDagar() {
 }
 
 function ritaHem() {
+  ritaPass();
   const idag = new Date();
   const dagar = veckansDagar();
   const datum = dagar.map(somDatum);
   const veckansPass = pass.filter(p => datum.includes(p.datum));
   const minuter = veckansPass.reduce((summa, p) => summa + Number(p.minuter), 0);
+
 
   text("datum", idag.toLocaleDateString("sv-SE", { weekday: "long", day: "numeric", month: "long" }));
   text("jagMin", minuter);
@@ -129,3 +131,26 @@ formular.onsubmit = function (handelse) {
 visaFarger();
 ritaHem();
 visaSida("hem");
+
+function ritaPass() {
+  const lada = document.getElementById("senaste");
+  lada.innerHTML = "<b>Senaste passen</b>";
+  lada.hidden = pass.length === 0;
+  pass.slice(-5).reverse().forEach(function (p) {
+    const rad = document.createElement("div");
+    const info = document.createElement("span");
+    const knapp = document.createElement("button");
+    rad.className = "passrad";
+    info.textContent = `${p.typ}, ${p.minuter} min\n${p.datum}`;
+    knapp.textContent = "Ta bort";
+    knapp.onclick = function () {
+      if (confirm("Vill du ta bort passet?")) {
+        pass.splice(pass.indexOf(p), 1);
+        lagra("pass", pass);
+        ritaHem();
+      }
+    };
+    rad.append(info, knapp);
+    lada.appendChild(rad);
+  });
+}
