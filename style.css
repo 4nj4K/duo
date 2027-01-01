@@ -1,0 +1,62 @@
+:root { --jag: #D4FF4F; --kompis: #FF5FAE; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #000; color: #fff; font-family: Figtree, system-ui, sans-serif; font-size: 16px; }
+button, input, select { font: inherit; color: inherit; }
+h1 { margin: 0; font-size: 30px; font-weight: 500; }
+h2 { margin: 0 0 4px; font-size: 24px; font-weight: 500; }
+p { margin: 2px 0 0; }
+.svag { color: #A9A5B0; }
+
+.sida { max-width: 480px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) 12px 130px; display: flex; flex-direction: column; gap: 8px; }
+.sida h1 { padding: 0 10px; }
+.sida p { padding: 0 10px; }
+header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; }
+
+.prick { font-family: Doto, monospace; font-weight: 600; font-variation-settings: "ROND" 100; }
+.logga { font-size: 30px; padding-right: 10px; }
+.siffra { font-size: 96px; line-height: 0.9; }
+.mellan { font-size: 30px; font-weight: 500; }
+
+.kort { background: #17151B; border-radius: 32px; padding: 18px; }
+.stort {
+  min-height: 380px; border-radius: 40px; padding: 22px 24px; color: #150C18;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background:
+    radial-gradient(ellipse 52% 37% at 50% 51%, #0A0710 46%, rgba(10,7,16,0.72) 68%, rgba(10,7,16,0) 100%),
+    radial-gradient(circle at 0% 72%, var(--jag) 12%, transparent 66%),
+    radial-gradient(circle at 100% 28%, var(--kompis) 12%, transparent 68%),
+    #C3A9E0;
+}
+.mitten { text-align: center; color: #fff; }
+.rad { display: flex; justify-content: space-between; }
+.hoger { text-align: right; }
+
+.vecka { display: grid; grid-template-columns: repeat(7, 1fr); padding: 16px 12px; }
+.dag { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.dag small { color: #A9A5B0; }
+.dag span { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+.dag .idag { background: #fff; color: #000; }
+.dag i { width: 7px; height: 7px; border-radius: 50%; }
+.dag .tranat { background: var(--jag); }
+
+.steg { display: flex; justify-content: space-between; align-items: center; font-weight: 600; background: linear-gradient(100deg, #0A1226 35%, #4F7DF0); }
+.steg input { width: 140px; height: 48px; border: 0; border-radius: 24px; background: #fff; color: #000; text-align: center; }
+
+.farger { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px 8px; margin-top: 14px; }
+.farger button { border: 0; padding: 0; background: none; font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.farger span { width: 48px; height: 48px; border-radius: 50%; border: 4px solid #17151B; }
+.farger .vald span { outline: 3px solid #fff; }
+.farger button:disabled { opacity: 0.25; }
+
+nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 2px; padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); background: #000; }
+nav button { width: 72px; height: 48px; border: 0; padding: 0; background: none; color: #A9A5B0; font-size: 14px; }
+nav .aktiv { color: #fff; font-weight: 600; }
+nav #plus { width: 64px; height: 64px; border-radius: 50%; background: #fff; color: #000; font-size: 32px; }
+
+dialog { width: calc(100% - 24px); max-width: 440px; border: 0; border-radius: 40px; padding: 24px; background: var(--jag); color: #12160A; }
+dialog::backdrop { background: rgba(0,0,0,0.7); }
+form { display: flex; flex-direction: column; gap: 10px; }
+form input, form select, form button { width: 100%; height: 54px; border: 0; border-radius: 27px; padding: 0 20px; background: #fff; color: #000; }
+form .spara { background: #12160A; color: #fff; font-weight: 600; }
+form #stang { background: none; height: 44px; }

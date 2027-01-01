@@ -1,0 +1,131 @@
+const farger = {
+  Lime: "#D4FF4F",
+  Rosa: "#FF5FAE",
+  Blå: "#7FA2FF",
+  Orange: "#FF9A4D",
+  Lila: "#C08BFF",
+  Turkos: "#4FE3D0",
+  Gul: "#FFD84D",
+  Röd: "#FF6B5E",
+  Mint: "#A5F2BC",
+  Persika: "#FFC9AD"
+};
+
+const pass = hamta("pass", []);
+const steg = hamta("steg", {});
+const valda = hamta("farger", { jag: "Lime", kompis: "Rosa" });
+
+function hamta(namn, reserv) {
+  return JSON.parse(localStorage.getItem(namn)) || reserv;
+}
+
+function lagra(namn, sak) {
+  localStorage.setItem(namn, JSON.stringify(sak));
+}
+
+function text(id, innehall) {
+  document.getElementById(id).textContent = innehall;
+}
+
+function somDatum(dag) {
+  return dag.toLocaleDateString("sv-SE");
+}
+
+function veckansDagar() {
+  const mandag = new Date();
+  mandag.setDate(mandag.getDate() - (mandag.getDay() + 6) % 7);
+  return [0, 1, 2, 3, 4, 5, 6].map(function (antal) {
+    const dag = new Date(mandag);
+    dag.setDate(mandag.getDate() + antal);
+    return dag;
+  });
+}
+
+function ritaHem() {
+  const idag = new Date();
+  const dagar = veckansDagar();
+  const datum = dagar.map(somDatum);
+  const veckansPass = pass.filter(p => datum.includes(p.datum));
+  const minuter = veckansPass.reduce((summa, p) => summa + Number(p.minuter), 0);
+
+  text("datum", idag.toLocaleDateString("sv-SE", { weekday: "long", day: "numeric", month: "long" }));
+  text("jagMin", minuter);
+  text("kompisMin", 0);
+  text("totalt", minuter);
+  document.getElementById("steg").value = steg[somDatum(idag)] || "";
+
+  const vecka = document.getElementById("vecka");
+  vecka.innerHTML = "";
+  dagar.forEach(function (dag, nummer) {
+    const ruta = document.createElement("div");
+    const arIdag = datum[nummer] === somDatum(idag);
+    const harTranat = veckansPass.some(p => p.datum === datum[nummer]);
+    ruta.className = "dag";
+    ruta.innerHTML = `
+      <small>${"MTOTFLS"[nummer]}</small>
+      <span class="${arIdag ? "idag" : ""}">${dag.getDate()}</span>
+      <i class="${harTranat ? "tranat" : ""}"></i>`;
+    vecka.appendChild(ruta);
+  });
+}
+
+function ritaFarger(id, vem, andra) {
+  const lada = document.getElementById(id);
+  lada.innerHTML = "";
+  for (const namn in farger) {
+    const knapp = document.createElement("button");
+    knapp.innerHTML = `<span style="background:${farger[namn]}"></span>${namn}`;
+    knapp.className = valda[vem] === namn ? "vald" : "";
+    knapp.disabled = valda[andra] === namn;
+    knapp.onclick = function () {
+      valda[vem] = namn;
+      lagra("farger", valda);
+      visaFarger();
+    };
+    lada.appendChild(knapp);
+  }
+}
+
+function visaFarger() {
+  document.documentElement.style.setProperty("--jag", farger[valda.jag]);
+  document.documentElement.style.setProperty("--kompis", farger[valda.kompis]);
+  ritaFarger("fargerJag", "jag", "kompis");
+  ritaFarger("fargerKompis", "kompis", "jag");
+}
+
+function visaSida(namn) {
+  document.querySelectorAll(".sida").forEach(s => s.hidden = s.id !== namn);
+  document.querySelectorAll("nav [data-sida]").forEach(k => k.classList.toggle("aktiv", k.dataset.sida === namn));
+  window.scrollTo(0, 0);
+}
+
+const ruta = document.getElementById("ruta");
+const formular = document.getElementById("formular");
+
+document.querySelectorAll("nav [data-sida]").forEach(k => k.onclick = () => visaSida(k.dataset.sida));
+document.getElementById("plus").onclick = () => ruta.showModal();
+document.getElementById("stang").onclick = () => ruta.close();
+
+document.getElementById("steg").onchange = function (handelse) {
+  steg[somDatum(new Date())] = Number(handelse.target.value);
+  lagra("steg", steg);
+};
+
+formular.onsubmit = function (handelse) {
+  handelse.preventDefault();
+  pass.push({
+    datum: somDatum(new Date()),
+    typ: document.getElementById("typ").value,
+    minuter: Number(document.getElementById("minuter").value),
+    intensitet: document.getElementById("intensitet").value
+  });
+  lagra("pass", pass);
+  formular.reset();
+  ruta.close();
+  ritaHem();
+  visaSida("hem");
+};
+
+visaFarger();
+ritaHem();
+visaSida("hem");

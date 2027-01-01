@@ -2,35 +2,96 @@
 <html lang="sv">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-title" content="Duo">
   <title>Duo</title>
-  <style>
-    body { font-family: system-ui; background: #111; color: white; padding: 20px; }
-    input, select, button { width: 100%; box-sizing: border-box; padding: 14px; margin-bottom: 10px; border: 0; border-radius: 12px; font-size: 16px; }
-    button { background: #c6ff3d; color: #111; font-weight: bold; }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Duo</h1>
-  <input id="typ" placeholder="Vad tränade du?">
-  <input id="minuter" type="number" placeholder="Hur många minuter?">
-  <select id="intensitet">
-    <option>Lugnt</option>
-    <option>Medel</option>
-    <option>Hårt</option>
-  </select>
-  <button onclick="spara()">Logga pass</button>
-  <ul id="lista"></ul>
+  <main>
+    <section id="hem" class="sida">
+      <header>
+        <div>
+          <h1>Hej Anja</h1>
+          <p id="datum" class="svag"></p>
+        </div>
+        <span class="prick logga">duo</span>
+      </header>
 
-  <script>
-    function spara() {
-      const typ = document.getElementById("typ").value;
-      const minuter = document.getElementById("minuter").value;
-      const intensitet = document.getElementById("intensitet").value;
-      const rad = document.createElement("li");
-      rad.textContent = `${typ}, ${minuter} min, ${intensitet}`;
-      document.getElementById("lista").appendChild(rad);
-    }
-  </script>
+      <div class="kort stort">
+        <b>Tillsammans i veckan</b>
+        <div class="mitten">
+          <div id="totalt" class="prick siffra">0</div>
+          minuter
+        </div>
+        <div class="rad">
+          <div><b>Anja</b><br><span id="jagMin" class="mellan">0</span> min</div>
+          <div class="hoger"><b>Aleksandra</b><br><span id="kompisMin" class="mellan">0</span> min</div>
+        </div>
+      </div>
+
+      <div id="vecka" class="kort vecka"></div>
+
+      <label class="kort steg">
+        <span>Steg idag</span>
+        <input id="steg" type="number" inputmode="numeric" placeholder="Fyll i">
+      </label>
+    </section>
+
+    <section id="kalender" class="sida" hidden>
+      <h1>Kalender</h1>
+      <p class="svag">Den bygger vi snart.</p>
+    </section>
+
+    <section id="statistik" class="sida" hidden>
+      <h1>Statistik</h1>
+      <p class="svag">Den bygger vi snart.</p>
+    </section>
+
+    <section id="jag" class="sida" hidden>
+      <h1>Jag</h1>
+      <div class="kort">
+        <b>Anjas färg</b>
+        <div id="fargerJag" class="farger"></div>
+      </div>
+      <div class="kort">
+        <b>Aleksandras färg</b>
+        <div id="fargerKompis" class="farger"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button data-sida="hem">Hem</button>
+    <button data-sida="kalender">Kalender</button>
+    <button id="plus" aria-label="Logga pass">+</button>
+    <button data-sida="statistik">Statistik</button>
+    <button data-sida="jag">Jag</button>
+  </nav>
+
+  <dialog id="ruta">
+    <form id="formular">
+      <h2>Logga pass</h2>
+      <select id="typ" aria-label="Vad tränade du?">
+        <option>Styrka</option>
+        <option>Löpning</option>
+        <option>Promenad</option>
+        <option>Yoga</option>
+        <option>Annat</option>
+      </select>
+      <input id="minuter" type="number" inputmode="numeric" min="1" placeholder="Hur många minuter?" required>
+      <select id="intensitet" aria-label="Hur kändes det?">
+        <option>Lugnt</option>
+        <option selected>Medel</option>
+        <option>Hårt</option>
+      </select>
+      <button class="spara">Spara pass</button>
+      <button type="button" id="stang">Avbryt</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
 </body>
 </html>
